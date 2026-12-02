@@ -10,6 +10,7 @@
 - Finance → Daily closing: figures by method, cash drawer, count and close, reopen (admins),
   printable sheet with signature lines.
 - Finance → Outstanding bills.
+- Property & policies: expense approval limit. Only the person who recorded a pending expense sees Edit.
 
 ## [0.7.0] — 2026-10-04 — M5 Staff & shifts
 

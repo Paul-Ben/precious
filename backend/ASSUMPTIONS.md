@@ -152,8 +152,8 @@ change before the milestone that needs it.
 | # | Rule | Where |
 |---|---|---|
 | P29 | Expenses: date, category, description, amount, supplier/payee, payment method (cash, transfer, POS/card, cheque), reference, optional receipt photo/PDF. Ten standard categories; managers add more or hide them | `ExpenseService`, `expense_categories` |
-| P30 | Expenses up to ₦50,000 (`expense_approval_above`) count at once; above it they wait for the Hotel Manager or an Administrator, never the person who recorded them. Rejections keep their reason | `ExpenseService::decide` |
-| P31 | Pending expenses can be edited; approved ones can only be voided with a reason. Everything is audited | `ExpenseService` |
+| P30 | Expenses up to ₦50,000 (`expense_approval_above`, editable in Property & policies) count at once; above it they wait for the Hotel Manager or an Administrator, never the person who recorded them. Rejections keep their reason | `ExpenseService::decide` |
+| P31 | Pending expenses can be edited — only by the person who recorded them (owner decision 5 Oct 2026); approved ones can only be voided with a reason. Everything is audited | `ExpenseService::update` |
 | P32 | Cash view: revenue = money received (excluding gateway fees guests pay on top) less refunds, split hotel / bar; expenses by expense date; net position = revenue − approved expenses | `FinanceService::summary` |
 | P33 | Daily closing: expected money by method, cash counted, difference with a note. A closed day's desk payments, cash refunds and cash expenses are locked; corrections go into an open day. Only an Administrator reopens, with a reason | `FinanceService::close`, `DayLock` |
 | P34 | Reports: revenue, payments, refunds, outstanding bills, expenses by category, daily closing, monthly summary — CSV and Excel downloads; daily closing and the summary print to PDF from the browser | `FinanceController::export`, `Spreadsheet` |

@@ -370,6 +370,7 @@ export interface HotelPolicies {
   pass_gateway_fees_to_customer?: boolean;
   require_id_at_check_in?: boolean;
   refund_second_approval_above?: string;
+  expense_approval_above?: string;
 }
 
 export interface Property {

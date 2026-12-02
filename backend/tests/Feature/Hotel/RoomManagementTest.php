@@ -37,6 +37,20 @@ class RoomManagementTest extends TestCase
     }
 
     #[Test]
+    public function the_room_list_hides_inactive_rooms_unless_asked_with_a_query_string_flag(): void
+    {
+        $this->roomType('Deluxe', '50000.00', ['201', '202']);
+        Room::where('number', '202')->update(['is_active' => false]);
+
+        $this->actingAsUser($this->staff('Hotel Manager'));
+
+        // The frontend sends booleans as "true"/"false" in the query string.
+        $this->getJson('/api/v1/rooms')->assertOk()->assertJsonCount(1, 'data');
+        $this->getJson('/api/v1/rooms?include_inactive=true')->assertOk()->assertJsonCount(2, 'data');
+        $this->getJson('/api/v1/rooms?include_inactive=false')->assertOk()->assertJsonCount(1, 'data');
+    }
+
+    #[Test]
     public function room_status_changes_are_permission_checked_and_audited(): void
     {
         $this->roomType('Deluxe', '50000.00', ['201']);

@@ -70,12 +70,18 @@ class ExpenseService
      */
     public function update(Expense $expense, array $data, User $actor): Expense
     {
-        return DB::transaction(function () use ($expense, $data) {
+        return DB::transaction(function () use ($expense, $data, $actor) {
             /** @var Expense $expense */
             $expense = Expense::query()->whereKey($expense->id)->lockForUpdate()->firstOrFail();
 
             if ($expense->status !== ExpenseStatus::Pending) {
                 throw new BusinessRuleException('Only expenses waiting for approval can be edited. Void this one and record it again.', 'EXPENSE_LOCKED', 409);
+            }
+
+            // Owner decision (5 Oct 2026): only the person who recorded an expense edits it,
+            // so an approver can never change an expense and then approve it.
+            if ($expense->recorded_by !== $actor->id) {
+                throw new BusinessRuleException('Only the person who recorded this expense can edit it.', 'NOT_RECORDER', 403);
             }
 
             $this->assertDayOpen($expense->expense_date, $expense->method->value);

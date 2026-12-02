@@ -36,7 +36,6 @@ class RoomController extends Controller
             'room_type_id' => ['nullable', 'integer'],
             'status' => ['nullable', Rule::enum(RoomStatus::class)],
             'search' => ['nullable', 'string', 'max:20'],
-            'include_inactive' => ['nullable', 'boolean'],
         ]);
 
         $rooms = Room::query()
@@ -45,7 +44,7 @@ class RoomController extends Controller
             ->when($filters['room_type_id'] ?? null, fn ($q, $id) => $q->where('room_type_id', $id))
             ->when($filters['status'] ?? null, fn ($q, $s) => $q->where('status', $s))
             ->when($filters['search'] ?? null, fn ($q, $s) => $q->where('number', 'like', $s.'%'))
-            ->when(! ($filters['include_inactive'] ?? false), fn ($q) => $q->where('is_active', true))
+            ->when(! $request->boolean('include_inactive'), fn ($q) => $q->where('is_active', true))
             ->orderByRaw('LENGTH(number), number')
             ->get();
 

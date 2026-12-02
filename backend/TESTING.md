@@ -86,11 +86,11 @@ Stay tests freeze time (`travelTo`) at fixed hotel-time moments so late fees are
 | `Feature/Staff/ShiftTest` | Standard and overnight shifts, P24 overlaps, P27 emails on assign/change/reassign/cancel, started shifts locked, copy week, permissions |
 | `Feature/Staff/AttendanceTest` | P25 clock-in window and lateness, P28 colleagues, P26 absent + auto clock-out, manager corrections with reason, summary hours and CSV |
 
-## Added in M6 (+12 tests, 225 total)
+## Added in M6 (+14 tests, 227 total)
 
 | Suite | Covers |
 |---|---|
-| `Feature/Finance/ExpensesTest` | P29/P30 auto-approval up to the limit, approval by someone else, rejection, P31 edit vs void, validation, private receipts, permissions |
+| `Feature/Finance/ExpensesTest` | P29/P30 auto-approval up to the limit, approval by someone else, rejection, P31 edit vs void, recorder-only edits, approval limit setting, validation, private receipts, permissions |
 | `Feature/Finance/DailyClosingTest` | P33 expected cash by method (pending cash expenses included), note on differences, locked day (cash expenses, voids, desk payments), admin-only reopen, closing again |
 | `Feature/Finance/FinanceReportsTest` | P32 revenue / expenses / net position and days, outstanding bills, P34 CSV and Excel exports, permissions |
 

@@ -137,6 +137,12 @@ function Form({ property }: { property: Property }) {
             <Field label="Refunds above this need a second approver (₦)">
               <Input inputMode="decimal" {...text("refund_second_approval_above")} />
             </Field>
+            <Field
+              label="Expenses above this need a manager's approval (₦)"
+              hint="Up to this amount an expense counts straight away. Above it, the Hotel Manager or an Administrator (not the person who recorded it) must approve."
+            >
+              <Input inputMode="decimal" {...text("expense_approval_above")} />
+            </Field>
           </CardBody>
         </Card>
 

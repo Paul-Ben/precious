@@ -78,6 +78,34 @@ class ExpensesTest extends FinanceTestCase
     }
 
     #[Test]
+    public function only_the_person_who_recorded_an_expense_edits_it(): void
+    {
+        $id = $this->expense('80000')->json('data.id');
+
+        $this->actingAsUser($this->manager)
+            ->patchJson("/api/v1/finance/expenses/{$id}", ['amount' => '1000'])
+            ->assertStatus(403)->assertJsonPath('code', 'NOT_RECORDER');
+
+        $this->actingAsUser($this->accountant)->patchJson("/api/v1/finance/expenses/{$id}", ['payee' => 'NNPC'])->assertOk();
+    }
+
+    #[Test]
+    public function the_approval_limit_is_a_hotel_setting(): void
+    {
+        $this->actingAsUser($this->staff('Administrator'))
+            ->patchJson('/api/v1/property', ['policies' => ['expense_approval_above' => '100000']])
+            ->assertOk();
+
+        $this->expense('80000')->assertCreated()->assertJsonPath('data.status', 'APPROVED');
+        $this->expense('100000.01')->assertCreated()->assertJsonPath('data.status', 'PENDING');
+        $this->getJson('/api/v1/finance/expenses')->assertJsonPath('meta.approval_limit', '100000');
+
+        $this->actingAsUser($this->staff('Administrator'))
+            ->patchJson('/api/v1/property', ['policies' => ['expense_approval_above' => '-5']])
+            ->assertStatus(422);
+    }
+
+    #[Test]
     public function expenses_are_validated_and_receipts_are_private(): void
     {
         Storage::fake('local');

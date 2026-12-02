@@ -300,7 +300,7 @@ Error codes: `SHIFT_OVERLAP`, `SHIFT_STARTED`, `SHIFT_CANCELLED`, `SHIFT_NOT_STA
 | GET · POST · PATCH | `/finance/expense-categories[/{id}]` | read: `finance.view`/`finance.expenses`/`finance.expenses.approve`; change: `finance.expenses.approve` |
 | GET | `/finance/expenses?from&to&status&category_id&method&search` | `finance.view` / `finance.expenses` / `finance.expenses.approve` — meta: approved_total, pending_count, approval_limit |
 | POST | `/finance/expenses` | `finance.expenses` — JSON or multipart with `receipt` (jpg/png/webp/pdf ≤ 8 MB) |
-| GET / PATCH | `/finance/expenses/{uuid}` | PATCH only while PENDING (`EXPENSE_LOCKED`) |
+| GET / PATCH | `/finance/expenses/{uuid}` | PATCH only while PENDING (`EXPENSE_LOCKED`) and only by the recorder (`NOT_RECORDER`) |
 | POST | `/finance/expenses/{uuid}/approve` · `/reject {reason}` | `finance.expenses.approve` — not your own (`SELF_APPROVAL`) |
 | POST | `/finance/expenses/{uuid}/void {reason}` | `finance.expenses` |
 | GET / POST | `/finance/expenses/{uuid}/receipt` | view / `finance.expenses` |

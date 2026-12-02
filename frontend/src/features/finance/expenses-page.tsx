@@ -417,6 +417,9 @@ function ExpenseDetail({ initial, approvalLimit, onClose }: { initial: Expense; 
         {e.status === "PENDING" && isOwn && can("finance.expenses.approve") && (
           <p className="text-xs text-muted">You recorded this expense, so someone else must approve it.</p>
         )}
+        {e.status === "PENDING" && !isOwn && can("finance.expenses") && (
+          <p className="text-xs text-muted">Only {e.recorded_by?.name ?? "the person who recorded it"} can edit this expense.</p>
+        )}
         {error && <Alert tone="danger">{errorMessage(error)}</Alert>}
 
         {action ? (
@@ -445,7 +448,7 @@ function ExpenseDetail({ initial, approvalLimit, onClose }: { initial: Expense; 
             {can("finance.expenses") && (e.status === "PENDING" || e.status === "APPROVED") && (
               <Button variant="ghost" className="text-danger" onClick={() => setAction("void")}>Void</Button>
             )}
-            {e.status === "PENDING" && can("finance.expenses") && <Button variant="outline" onClick={() => setEditing(true)}>Edit</Button>}
+            {e.status === "PENDING" && isOwn && can("finance.expenses") && <Button variant="outline" onClick={() => setEditing(true)}>Edit</Button>}
             {canApprove && (
               <>
                 <Button variant="outline" onClick={() => setAction("reject")}>Reject</Button>

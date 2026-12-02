@@ -32,7 +32,8 @@ class SuperAdminSeeder extends Seeder
             return;
         }
 
-        $password = (string) ($config['password'] ?? '');
+        // Fixed password outside production so fresh local seeds are predictable.
+        $password = app()->isProduction() ? (string) ($config['password'] ?? '') : 'Password';
         $generated = $password === '';
 
         if ($generated) {

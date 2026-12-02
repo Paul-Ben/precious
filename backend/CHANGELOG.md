@@ -9,7 +9,8 @@
   payments, cash refunds and cash expenses are refused on closed days.
 - Outstanding bills; CSV and Excel exports for summary, expenses, refunds and outstanding (P34).
 - New permissions `finance.expenses.approve`, `finance.close_day`, `finance.reopen_day`
-  (granted by migration). 12 new tests (225 total).
+  (granted by migration). Only the recorder edits a pending expense; the approval limit is
+  set in Property & policies. 14 new tests (227 total).
 
 ## [0.7.0] — 2026-10-04 — M5 Staff & shifts
 
